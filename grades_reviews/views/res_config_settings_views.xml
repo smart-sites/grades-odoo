@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_grades" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.grades_reviews</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='connectors_setting_container']" position="after">
+                <block title="Grades.com Reviews" name="grades_reviews_setting_container" groups="base.group_system">
+                    <setting id="grades_reviews_enabled" string="Send Grades.com review requests"
+                             help="Ask every customer for a review on Google and your other review sites. The same request for every customer; nothing is sent until this is on.">
+                        <field name="grades_enabled"/>
+                        <div class="content-group mt16">
+                            <div class="row mt8">
+                                <label for="grades_api_key" class="col-lg-4 o_light_label"/>
+                                <field name="grades_api_key" password="True" placeholder="gk_live_..."/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="grades_business_id" class="col-lg-4 o_light_label"/>
+                                <field name="grades_business_id" placeholder="4b2551e3-0000-4000-8000-000000000000"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_grades_test_connection" type="object" string="Test connection"
+                                        icon="fa-plug" class="btn-link"/>
+                                <a href="https://my.grades.com/connect" target="_blank" class="ms-3">Create an API key</a>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="grades_reviews_trigger" string="When to ask"
+                             help="Orders confirmed before you turned sending on are never asked.">
+                        <field name="grades_delivery_available" invisible="1"/>
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <field name="grades_trigger" widget="radio"/>
+                            </div>
+                            <div class="text-warning mt8" invisible="grades_delivery_available or grades_trigger != 'delivered'">
+                                "Fully delivered" needs the Inventory app.
+                            </div>
+                            <div class="row mt8">
+                                <label for="grades_delay_hours" class="col-lg-8 o_light_label"/>
+                                <field name="grades_delay_hours" class="text-center" style="width: 4rem;"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="grades_window_days" class="col-lg-8 o_light_label"/>
+                                <field name="grades_window_days" class="text-center" style="width: 4rem;"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="%(grades_reviews.action_grades_review_request)d" type="action"
+                                        string="Review requests" icon="fa-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

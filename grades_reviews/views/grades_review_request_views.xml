@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="grades_review_request_view_list" model="ir.ui.view">
+        <field name="name">grades.review.request.list</field>
+        <field name="model">grades.review.request</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" decoration-success="state == 'sent'"
+                  decoration-muted="state in ('skipped', 'not_sent')" decoration-danger="state == 'failed'"
+                  decoration-info="state in ('queued', 'retry')">
+                <field name="create_date" string="Queued on"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="state" widget="badge"/>
+                <field name="attempts" optional="hide"/>
+                <field name="request_id" optional="hide"/>
+                <field name="message"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="grades_review_request_view_form" model="ir.ui.view">
+        <field name="name">grades.review.request.form</field>
+        <field name="model">grades.review.request</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="partner_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Queued on"/>
+                            <field name="attempts"/>
+                            <field name="next_attempt" invisible="state not in ('queued', 'retry')"/>
+                            <field name="request_id"/>
+                        </group>
+                    </group>
+                    <field name="message"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="grades_review_request_view_search" model="ir.ui.view">
+        <field name="name">grades.review.request.search</field>
+        <field name="model">grades.review.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <filter name="waiting" string="Waiting" domain="[('state', 'in', ('queued', 'retry'))]"/>
+                <filter name="sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+                <filter name="not_sent" string="Not sent, skipped or failed"
+                        domain="[('state', 'in', ('not_sent', 'skipped', 'failed'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_grades_review_request" model="ir.actions.act_window">
+        <field name="name">Grades.com review requests</field>
+        <field name="res_model">grades.review.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No review request yet</p>
+            <p>Turn sending on in Settings > Sales > Grades.com Reviews. A request is queued when an order is
+                fully invoiced or fully delivered, as you choose there.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_grades_review_request" name="Grades.com Review Requests"
+              parent="sale.menu_sale_config" action="action_grades_review_request"
+              groups="sales_team.group_sale_manager" sequence="90"/>
+</odoo>

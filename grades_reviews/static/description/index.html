@@ -1,0 +1,55 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12 text-center">
+            <h2 class="oe_slogan">Grades.com Reviews</h2>
+            <h3 class="oe_slogan">Ask every customer for a Google review after a sale, straight from Odoo</h3>
+        </div>
+        <div class="oe_span12">
+            <p>
+                When a Sales Order is fully invoiced (or fully delivered, if you use Inventory), this module queues one
+                review request through <a href="https://www.grades.com" target="_blank">Grades.com</a>. Grades.com emails
+                (or texts) your customer a link to your review page on Google and the other review sites you chose,
+                with the wording, reminders and sender name of your Review Generation campaign.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>What it does</h3>
+            <ul>
+                <li>Off until an administrator turns it on in Settings &gt; Sales &gt; Grades.com Reviews.</li>
+                <li>Choose the moment: when the order is fully invoiced, or when it is fully delivered.</li>
+                <li>The same request for every customer: no rating question first, no filtering by satisfaction, nothing offered in return.</li>
+                <li>At most one request per customer within a window you choose (90 days by default).</li>
+                <li>Customers without an email address or phone number are skipped.</li>
+                <li>Every result is noted in the order's chatter, and Sales &gt; Configuration &gt; Grades.com Review Requests lists them all.</li>
+                <li>Orders confirmed before you turned sending on are never asked.</li>
+                <li>No review text is stored in Odoo. The API key is kept in system parameters that only administrators can read.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>Set up in five minutes</h3>
+            <ol>
+                <li>Create a Grades.com account at <a href="https://www.grades.com" target="_blank">grades.com</a> and set up Review Generation.</li>
+                <li>Create an API key at <a href="https://my.grades.com/connect" target="_blank">my.grades.com/connect</a> with the reviews:write and companies:read scopes.</li>
+                <li>In Odoo, open Settings &gt; Sales &gt; Grades.com Reviews, paste the key and click Test connection.</li>
+                <li>Copy your business ID from the test result, choose when to ask, and turn sending on.</li>
+            </ol>
+            <p>
+                A scheduled action checks every 15 minutes. What is sent to Grades.com: the customer's name, email
+                address and phone number, and a reference to the order. No amounts, products or addresses.
+                Grades.com texts a customer only when that customer's consent to texts is on record, and every message
+                has an unsubscribe link or STOP.
+            </p>
+            <p>Questions: <a href="mailto:support@grades.com">support@grades.com</a></p>
+        </div>
+    </div>
+</section>
