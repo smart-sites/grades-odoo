@@ -1,6 +1,6 @@
 {
     "name": "Grades.com Reviews",
-    "version": "18.0.1.0.0",
+    "version": "17.0.1.0.0",
     "summary": "Ask every customer for a Google review after a sale is delivered or invoiced, with Grades.com",
     "description": """
 Grades.com Reviews for Odoo

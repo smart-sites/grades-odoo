@@ -5,7 +5,7 @@ invoiced (or fully delivered, if you use Inventory), the `grades_reviews` module
 [Grades.com](https://www.grades.com), which emails (or texts) the customer a link to your review page on Google and
 the other review sites you chose.
 
-- Odoo 17 (branch `17.0`) and Odoo 18 (branch `18.0`), Community and Enterprise. Depends only on Sales.
+- Odoo 17 (this branch, `17.0`) and Odoo 18 (branch `18.0`), Community and Enterprise. Depends only on Sales.
 - Off until an administrator turns it on.
 - The same request for every customer: no rating question first, no filtering by satisfaction, nothing offered
   in return.
@@ -21,7 +21,7 @@ From the Odoo Apps store, or by hand: put the `grades_reviews` folder of the bra
 in your addons path, update the apps list and install **Grades.com Reviews**.
 
 ```bash
-git clone -b 18.0 https://github.com/smart-sites/grades-odoo
+git clone -b 17.0 https://github.com/smart-sites/grades-odoo
 # add grades-odoo to --addons-path, then:
 odoo-bin -d your_db -i grades_reviews
 ```

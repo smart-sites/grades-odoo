@@ -4,7 +4,7 @@
         <field name="name">grades.review.request.list</field>
         <field name="model">grades.review.request</field>
         <field name="arch" type="xml">
-            <list create="false" edit="false" decoration-success="state == 'sent'"
+            <tree create="false" edit="false" decoration-success="state == 'sent'"
                   decoration-muted="state in ('skipped', 'not_sent')" decoration-danger="state == 'failed'"
                   decoration-info="state in ('queued', 'retry')">
                 <field name="create_date" string="Queued on"/>
@@ -15,7 +15,7 @@
                 <field name="request_id" optional="hide"/>
                 <field name="message"/>
                 <field name="company_id" groups="base.group_multi_company" optional="show"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -68,7 +68,7 @@
     <record id="action_grades_review_request" model="ir.actions.act_window">
         <field name="name">Grades.com review requests</field>
         <field name="res_model">grades.review.request</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No review request yet</p>
             <p>Turn sending on in Settings > Sales > Grades.com Reviews. A request is queued when an order is
