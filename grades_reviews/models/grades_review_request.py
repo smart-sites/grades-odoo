@@ -62,6 +62,13 @@ class GradesReviewRequest(models.Model):
         settings = self._grades_settings()
         if not settings["enabled"]:
             return
+        if not settings["since"]:
+            # Turned on without the Settings page (for example by a system parameter): start from now, so
+            # orders from before are never asked.
+            self.env["ir.config_parameter"].sudo().set_param(
+                logic.PARAM_SINCE, fields.Datetime.to_string(fields.Datetime.now())
+            )
+            return
         self._enqueue_ready_orders(settings)
         self._send_queued(settings)
 
